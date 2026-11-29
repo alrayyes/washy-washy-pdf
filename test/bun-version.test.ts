@@ -10,12 +10,17 @@ const read = (path: string) => readFileSync(new URL(path, root), "utf8");
 const { engines } = JSON.parse(read("node_modules/@hughescr/stryker-bun-runner/package.json"));
 
 const pins = readdirSync(new URL(".github/workflows", root)).flatMap((file) =>
-  [...read(`.github/workflows/${file}`).matchAll(/bun-version: *"?([\d.]+)/g)].map(
+  [...read(`.github/workflows/${file}`).matchAll(/bun-version: *["']?([^"'\s]+)/g)].map(
     ([, version]) => ({ file, version: version as string }),
   ),
 );
 
-test("every workflow's Bun is new enough for the Stryker runner", () => {
+test("every workflow pins an exact Bun, new enough for the Stryker runner", () => {
   expect(pins.length).toBeGreaterThan(0);
-  expect(pins.filter(({ version }) => !Bun.semver.satisfies(version, engines.bun))).toEqual([]);
+  expect(
+    pins.filter(
+      ({ version }) =>
+        !/^\d+\.\d+\.\d+$/.test(version) || !Bun.semver.satisfies(version, engines.bun),
+    ),
+  ).toEqual([]);
 });
