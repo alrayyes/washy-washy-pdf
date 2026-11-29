@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.7](https://github.com/alrayyes/washy-washy-pdf/compare/v2.6.6...v2.6.7) (2026-11-29)
+
+
+### Bug Fixes
+
+* stop mutants ending as timeouts ([#201](https://github.com/alrayyes/washy-washy-pdf/issues/201)) ([485525d](https://github.com/alrayyes/washy-washy-pdf/commit/485525daa6a58881a5c442bc8320138a3e380326))
+
 ## [2.6.6](https://github.com/alrayyes/washy-washy-pdf/compare/v2.6.5...v2.6.6) (2026-11-27)
 
 
