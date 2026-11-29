@@ -28,11 +28,22 @@ function elements(node: ReactNode): Element[] {
   return Children.toArray(node).filter((child) => isValidElement(child)) as Element[];
 }
 
-/** The pile each row names, read off its bold label. */
-function named(block: Element | null): unknown[] {
-  return elements(block?.props.children).map(
-    (row) => elements(row.props.children)[0]?.props.children,
-  );
+/** The words a node would print, however the JSX happens to split them up. */
+function textOf(node: ReactNode): string {
+  return Children.toArray(node)
+    .map((child) =>
+      isValidElement(child) ? textOf((child as Element).props.children) : `${child}`,
+    )
+    .join("");
+}
+
+function rows(block: Element | null): string[] {
+  return elements(block?.props.children).map((row) => textOf(row.props.children));
+}
+
+/** What the block ends on, which is where a trailing element belongs. */
+function last(block: Element | null): unknown {
+  return Children.toArray(block?.props.children).at(-1);
 }
 
 const trailing = "trailing citation";
@@ -51,32 +62,34 @@ describe("Prose where the piles agree", () => {
   test("reads once, with no pile named", () => {
     const block = prose(["Wash cold.", "Wash cold."]);
 
-    expect(block?.props.children).toBe("Wash cold.");
+    expect(textOf(block?.props.children)).toBe("Wash cold.");
   });
 
-  test("keeps a trailing element in the same block", () => {
+  test("keeps a trailing element in the same block, after the text", () => {
     const block = prose(["Wash cold.", "Wash cold."], { trailing });
-    const [row] = elements(block?.props.children);
-
-    expect(row?.props.children).toBe("Wash cold.");
-    expect(Children.toArray(block?.props.children)).toContain(trailing);
+    expect(rows(block)).toEqual(["Wash cold."]);
+    expect(last(block)).toBe(trailing);
   });
 });
 
 describe("Prose where the piles differ", () => {
-  test("names each pile, even when two of them agree", () => {
-    expect(named(prose(["Wash cold.", "Wash cold.", "Wash warm."]))).toEqual([
-      ["Pile 1", ": "],
-      ["Pile 2", ": "],
-      ["Pile 3", ": "],
+  test("names each pile beside its own advice, even when two of them agree", () => {
+    expect(rows(prose(["Wash cold.", "Wash cold.", "Wash warm."]))).toEqual([
+      "Pile 1: Wash cold.",
+      "Pile 2: Wash cold.",
+      "Pile 3: Wash warm.",
     ]);
   });
 
   test("leaves out a pile with nothing to say", () => {
-    expect(named(prose(["Wash cold.", "", "Wash warm."]))).toEqual([
-      ["Pile 1", ": "],
-      ["Pile 3", ": "],
+    expect(rows(prose(["Wash cold.", "", "Wash warm."]))).toEqual([
+      "Pile 1: Wash cold.",
+      "Pile 3: Wash warm.",
     ]);
+  });
+
+  test("keeps a trailing element in the same block, after the rows", () => {
+    expect(last(prose(["Wash cold.", "Wash warm."], { trailing }))).toBe(trailing);
   });
 
   test("sets the pile's name apart in bold ink", () => {
@@ -107,6 +120,21 @@ describe("Prose keeping rows with a trailing element", () => {
     const block = prose(["Wash cold.", "Wash warm.", "Wash hot."], { protectTrailing, trailing });
 
     expect(requests(block)).toEqual([undefined, 40, 40]);
+  });
+
+  test("counts those rows from the piles that speak, not every pile", () => {
+    const block = prose(["Wash cold.", "Wash warm.", ""], {
+      protectTrailing: { rows: 1, minPresenceAhead: 40 },
+      trailing,
+    });
+
+    expect(requests(block)).toEqual([undefined, 40]);
+  });
+
+  test("asks for room on the single line the piles agree on", () => {
+    const block = prose(["Wash cold.", "Wash cold."], { protectTrailing, trailing });
+
+    expect(requests(block)).toEqual([40]);
   });
 
   test("asks for no room when it is not told to protect any rows", () => {
