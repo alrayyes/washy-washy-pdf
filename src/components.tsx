@@ -424,7 +424,7 @@ interface TrailingProtection {
  * once; where they differ each pile is named, so a merged card never quietly
  * asserts one pile's advice over another's.
  */
-function Prose({
+export function Prose({
   items,
   pick,
   size = type.body,
