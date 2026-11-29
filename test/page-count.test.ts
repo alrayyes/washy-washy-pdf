@@ -13,21 +13,33 @@ async function oracle(bytes: Uint8Array): Promise<number> {
   return (await PDFDocument.load(bytes)).getPageCount();
 }
 
+// The first two render real PDFs. That can pass bun's 5 s default on a busy
+// machine, so they get a longer budget (#193).
+const RENDER_TIMEOUT = 30_000;
+
 describe("countPages", () => {
-  test("counts one page for a phone sheet, which is fitted to exactly one", async () => {
-    const { pdf } = await renderPhone(resolve([pile(1)]), MACHINE);
+  test(
+    "counts one page for a phone sheet, which is fitted to exactly one",
+    async () => {
+      const { pdf } = await renderPhone(resolve([pile(1)]), MACHINE);
 
-    expect(countPages(pdf)).toBe(1);
-    expect(countPages(pdf)).toBe(await oracle(pdf));
-  });
+      expect(countPages(pdf)).toBe(1);
+      expect(countPages(pdf)).toBe(await oracle(pdf));
+    },
+    RENDER_TIMEOUT,
+  );
 
-  test("agrees with pdf-lib on a chart that flows onto several pages", async () => {
-    const items = resolve(Array.from({ length: 40 }, (_, i) => pile(i + 1)));
-    const { pdf } = await renderPrint(items, MACHINE);
+  test(
+    "agrees with pdf-lib on a chart that flows onto several pages",
+    async () => {
+      const items = resolve(Array.from({ length: 40 }, (_, i) => pile(i + 1)));
+      const { pdf } = await renderPrint(items, MACHINE);
 
-    expect(await oracle(pdf)).toBeGreaterThan(1);
-    expect(countPages(pdf)).toBe(await oracle(pdf));
-  });
+      expect(await oracle(pdf)).toBeGreaterThan(1);
+      expect(countPages(pdf)).toBe(await oracle(pdf));
+    },
+    RENDER_TIMEOUT,
+  );
 
   test("does not count the /Pages tree node as a page", () => {
     const bytes = new TextEncoder().encode(
