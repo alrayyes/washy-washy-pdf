@@ -1,9 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve, variants } from "@washy-washy/core/browser";
 import { PDFDocument } from "pdf-lib";
 import { renderPhone, renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #19: renderPrint's own overflow proxy was the only thing exercising this
 // package beyond component-level assumptions — renderPhone had no test at

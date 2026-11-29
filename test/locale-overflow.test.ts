@@ -1,9 +1,12 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { renderCard, renderPhone, renderPrint } from "../src/render";
 import { sanitizeText } from "../src/sanitize";
+import { RENDER_TIMEOUT } from "./fixtures";
 import { AR_MACHINE, arPile, ZH_MACHINE, zhPile } from "./locale-fixtures";
 import { inkPerPage } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #59: the rest of this suite only ever exercises English placeholder text
 // from `fixtures.ts`. Real translated content is shaped differently — `ar`

@@ -1,11 +1,13 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { pdf } from "@react-pdf/renderer";
 import { resolve } from "@washy-washy/core/browser";
 import { PDFDocument } from "pdf-lib";
 import { MIN_MATRIX_CELL, ReferenceDocument } from "../src/documents";
 import { renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { inkPerPage, pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #17: three unbounded-overflow cliffs — a card taller than one A4 page
 // couldn't split (wrap={false} everywhere), matrix cells narrowed without a

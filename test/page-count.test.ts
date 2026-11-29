@@ -1,9 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { PDFDocument } from "pdf-lib";
 import { countPages } from "../src/page-count";
 import { renderPhone, renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // The fitting loop only needs to know "one page or more", and it asks dozens
 // of times per export. pdf-lib answered it, at 183 KB gzipped in the browser
@@ -13,33 +15,21 @@ async function oracle(bytes: Uint8Array): Promise<number> {
   return (await PDFDocument.load(bytes)).getPageCount();
 }
 
-// The first two render real PDFs. That can pass bun's 5 s default on a busy
-// machine, so they get a longer budget (#193).
-const RENDER_TIMEOUT = 30_000;
-
 describe("countPages", () => {
-  test(
-    "counts one page for a phone sheet, which is fitted to exactly one",
-    async () => {
-      const { pdf } = await renderPhone(resolve([pile(1)]), MACHINE);
+  test("counts one page for a phone sheet, which is fitted to exactly one", async () => {
+    const { pdf } = await renderPhone(resolve([pile(1)]), MACHINE);
 
-      expect(countPages(pdf)).toBe(1);
-      expect(countPages(pdf)).toBe(await oracle(pdf));
-    },
-    RENDER_TIMEOUT,
-  );
+    expect(countPages(pdf)).toBe(1);
+    expect(countPages(pdf)).toBe(await oracle(pdf));
+  });
 
-  test(
-    "agrees with pdf-lib on a chart that flows onto several pages",
-    async () => {
-      const items = resolve(Array.from({ length: 40 }, (_, i) => pile(i + 1)));
-      const { pdf } = await renderPrint(items, MACHINE);
+  test("agrees with pdf-lib on a chart that flows onto several pages", async () => {
+    const items = resolve(Array.from({ length: 40 }, (_, i) => pile(i + 1)));
+    const { pdf } = await renderPrint(items, MACHINE);
 
-      expect(await oracle(pdf)).toBeGreaterThan(1);
-      expect(countPages(pdf)).toBe(await oracle(pdf));
-    },
-    RENDER_TIMEOUT,
-  );
+    expect(await oracle(pdf)).toBeGreaterThan(1);
+    expect(countPages(pdf)).toBe(await oracle(pdf));
+  });
 
   test("does not count the /Pages tree node as a page", () => {
     const bytes = new TextEncoder().encode(
