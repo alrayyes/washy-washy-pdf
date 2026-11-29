@@ -14,7 +14,7 @@ async function oracle(bytes: Uint8Array): Promise<number> {
 }
 
 // The first two render real PDFs. That can pass bun's 5 s default on a busy
-// machine, so they get the budget the other rendering tests have (#193).
+// machine, so they get a longer budget (#193).
 const RENDER_TIMEOUT = 30_000;
 
 describe("countPages", () => {
