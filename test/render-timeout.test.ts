@@ -8,10 +8,13 @@ import { readdirSync, readFileSync } from "node:fs";
  * all of them), so this checks that each rendering file does.
  */
 const dir = new URL(".", import.meta.url);
-const RENDERS = /import \{[^}]*\brender(?:Print|Phone|Card)\b[^}]*\} from "\.\.\/src\/render"/;
+// Anything that renders for real, whether it comes from src/, the built
+// package or react-pdf itself.
+const RENDERS =
+  /import \{[^}]*\b(?:render(?:Print|Phone|Card)|fittingDensity|pdf)\b[^}]*\} from "(?:\.\.\/(?:src|dist)(?:\/[\w.-]+)?|@react-pdf\/renderer)"/;
 
 const rendering = readdirSync(dir)
-  .filter((file) => file.endsWith(".test.ts"))
+  .filter((file) => /\.(?:test|smoke)\.ts$/.test(file))
   .map((file) => ({ file, source: readFileSync(new URL(file, dir), "utf8") }))
   .filter(({ source }) => RENDERS.test(source));
 

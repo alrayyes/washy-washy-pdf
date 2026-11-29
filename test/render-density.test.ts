@@ -46,5 +46,7 @@ describe("renderPrint at extreme density", () => {
     const doc = await PDFDocument.load(bytes);
 
     expect(doc.getPageCount()).toBeGreaterThan(1);
+    // Twice the file's default: the largest chart here, rendered at every
+    // density the search tries. About 4 s alone.
   }, 60_000);
 });

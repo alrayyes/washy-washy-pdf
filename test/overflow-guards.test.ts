@@ -47,7 +47,7 @@ describe("oversized card", () => {
     const fullText = pages.join("\n");
     expect(fullText).toContain("Paragraph 1 of a very long note");
     expect(fullText).toContain("Paragraph 200 of a very long note");
-  }, 30_000);
+  });
 });
 
 describe("mix matrix at high pile counts", () => {
@@ -70,7 +70,7 @@ describe("mix matrix at high pile counts", () => {
     const labelWidth = 118 * 0.7;
     const naiveCell = (595.28 - 72 - labelWidth) / 40;
     expect(naiveCell).toBeLessThan(MIN_MATRIX_CELL);
-  }, 30_000);
+  });
 });
 
 describe("fixed-width labels grow for longer values", () => {
@@ -136,7 +136,7 @@ describe("card page overflow", () => {
 
     const doc = await PDFDocument.load(bytes);
     expect(doc.getPageCount()).toBeGreaterThan(1);
-  }, 30_000);
+  });
 });
 
 describe("reference-citation footnote overflow", () => {
@@ -172,7 +172,7 @@ describe("reference-citation footnote overflow", () => {
 
     const doc = await PDFDocument.load(bytes);
     expect(doc.getPageCount()).toBeGreaterThan(1);
-  }, 30_000);
+  });
 
   // Reopened: the fix above dragged the citation's own row along, but a
   // single short row plus the citation can itself still land under the
@@ -197,7 +197,7 @@ describe("reference-citation footnote overflow", () => {
 
     const { pdf: bytes } = await renderPrint(items, MACHINE, "iron");
     expect((await inkPerPage(bytes)).filter((ink) => ink < 1000)).toEqual([]);
-  }, 30_000);
+  });
 
   // #53: the same risk on Card's merged Notes field, acknowledged as a gap
   // when #51/#55 fixed IronCard. Card's Notes list goes through the shared
@@ -273,5 +273,5 @@ describe("card header heading vs. duration", () => {
     for (const clothingType of clothingTypes) {
       expect(text).toContain(clothingType);
     }
-  }, 30_000);
+  });
 });

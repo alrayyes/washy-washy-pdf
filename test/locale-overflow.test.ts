@@ -45,7 +45,6 @@ describe.each([
       expect(warnings.join(" ")).not.toContain("can't wrap between pages");
       expect((await inkPerPage(bytes)).filter((ink) => ink < 1000)).toEqual([]);
     },
-    30_000,
   );
 
   test("renderPhone and renderCard also stay clear of the near-blank floor", async () => {
@@ -56,7 +55,7 @@ describe.each([
 
     const { pdf: cardPdf } = await renderCard(items, machine, "full");
     expect((await inkPerPage(cardPdf)).filter((ink) => ink < 1000)).toEqual([]);
-  }, 30_000);
+  });
 
   test("every non-WinAnsi character removed is reported in `dropped`, not silently lost", async () => {
     const items = resolve(Array.from({ length: 24 }, (_, i) => pile(i + 1)));
