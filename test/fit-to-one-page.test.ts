@@ -26,4 +26,23 @@ describe("fitToOnePage", () => {
     expect(await PDFDocument.load(result.pdf).then((d) => d.getPageCount())).toBe(1);
     expect(result.height).toBeGreaterThanOrEqual(200);
   });
+
+  // react-pdf never returns for a page too short to lay anything out in, and it
+  // loops synchronously, so no test timeout can stop it (#198). A page count
+  // that is wrong in the "one page" direction used to bisect straight there.
+  test("never renders a page shorter than 100 points, however short still fits", async () => {
+    const asked: number[] = [];
+
+    const result = await fitToOnePage(
+      async (height) => {
+        asked.push(height);
+        return pdfWithPages(1);
+      },
+      400,
+      8,
+    );
+
+    expect(Math.min(...asked)).toBe(100);
+    expect(result.height).toBe(100);
+  });
 });

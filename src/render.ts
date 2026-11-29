@@ -73,6 +73,13 @@ export interface PhoneRender {
 }
 
 /**
+ * The shortest page the fitting search will ask for, in points. Far enough
+ * below it react-pdf loops forever instead of returning, and no real sheet or
+ * card is anywhere near this short.
+ */
+const MIN_PAGE_HEIGHT = 100;
+
+/**
  * Finds the shortest page height a render function still comes back one
  * page at — the trick `renderPhone` and `renderCard` both need: there is no
  * way to ask the layout engine how tall the content came out, so the height
@@ -89,6 +96,7 @@ export async function fitToOnePage(
 
   const { value: height, attempts } = await growAndBisect(
     async (candidate) => {
+      if (candidate < MIN_PAGE_HEIGHT) return false;
       const pdf = await render(candidate);
       const single = countPages(pdf) === 1;
       if (single) lastFit = pdf;
