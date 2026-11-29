@@ -13,5 +13,6 @@
  */
 export function countPages(bytes: Uint8Array): number {
   const text = new TextDecoder("latin1").decode(bytes);
-  return text.match(/\/Type\s*\/Page(?![A-Za-z])/g)?.length ?? 0;
+  const pages = text.match(/\/Type\s*\/Page(?![A-Za-z])/g);
+  return pages?.length ?? 0;
 }
