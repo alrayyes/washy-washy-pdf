@@ -14,15 +14,18 @@ export default {
   testRunner: "bun",
   coverageAnalysis: "perTest",
   mutate: ["src/**/*.ts", "src/**/*.tsx"],
+  // A mutant's limit is Stryker's measured test time times `timeoutFactor`,
+  // plus its overhead, plus this. The measurement misses nearly all of this
+  // suite's synchronous rendering (202 tests: 3 to 5s "net" inside a run of
+  // about 50s), so with the default 5s a mutant that no test catches timed out
+  // before it could survive, and Stryker counts a timeout as detected (#198).
+  timeoutMS: 60_000,
   bun: {
-    // `bun.timeout`'s default (10s) covers the *entire* `bun test`
-    // subprocess, not one test — and the runner forces `--concurrency=1`
-    // for reliable coverage correlation, so a dry run pays this suite's
-    // full serial wall-clock (real @react-pdf/renderer + pdf-lib rendering
-    // across every test file), not the ~40s a normal parallel `bun test`
-    // takes. Confirmed live: the default timed out the dry run outright
-    // (`Dry run timed out`) on this machine under ordinary load. Generous
-    // rather than tuned tight, since a mutant run pays this same ceiling.
+    // `bun.timeout` bounds the dry run only (mutant runs follow the limit
+    // above). It covers the *entire* `bun test` subprocess, not one test, and
+    // the runner forces `--concurrency=1` for reliable coverage correlation,
+    // so the dry run pays this suite's full serial wall-clock. The 10s default
+    // timed it out outright on this machine.
     timeout: 120_000,
   },
   thresholds: {

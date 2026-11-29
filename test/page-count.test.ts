@@ -40,4 +40,8 @@ describe("countPages", () => {
 
     expect(countPages(bytes)).toBe(2);
   });
+
+  test("counts no pages where there are no page objects", () => {
+    expect(countPages(new TextEncoder().encode("%PDF-1.3\n"))).toBe(0);
+  });
 });
