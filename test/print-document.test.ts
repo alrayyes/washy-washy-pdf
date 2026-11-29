@@ -1,9 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { PDFDocument } from "pdf-lib";
 import { renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #13: PrintDocument flowed cards onto however many A4 pages the chart
 // needed with no page numbers and no running header, and its metadata was

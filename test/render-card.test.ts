@@ -1,9 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { PDFDocument } from "pdf-lib";
 import { renderCard } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #14: there was no single-pile document. The web app's per-card download
 // called renderPhone with a one-group slice, wrapping the full phone-sheet

@@ -1,8 +1,10 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { densityFont, MIN_FONT_SIZE } from "../src/documents";
 import { renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #12: fittingDensity bisected all the way down to a fixed TIGHTEST with no
 // floor — at the tightest setting the matrix codes rendered at 4.2pt, below
@@ -44,5 +46,7 @@ describe("renderPrint at extreme density", () => {
     const doc = await PDFDocument.load(bytes);
 
     expect(doc.getPageCount()).toBeGreaterThan(1);
+    // Twice the file's default: the largest chart here, rendered at every
+    // density the search tries. About 4 s alone.
   }, 60_000);
 });

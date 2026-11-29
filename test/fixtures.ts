@@ -1,6 +1,12 @@
 import type { Instruction, Machine } from "@washy-washy/core/browser";
 
 /**
+ * Default per-test timeout for a file that renders real PDFs. About a second
+ * alone and several beside a build, past bun's 5 s default (#193, #197).
+ */
+export const RENDER_TIMEOUT = 30_000;
+
+/**
  * Self-contained fixture rather than a loaded machine file — this package has
  * no CLI, no `data/` directory and no `loadMachine` to read one with, so the
  * appliances a test renders against are just a literal here.

@@ -1,9 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { crossedOutRing, dialPointer, dialStep } from "../src/components";
 import { renderCard, renderPrint } from "../src/render";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 describe("IronPanel", () => {
   test("a never-ironed pile reads 'Do not iron' on the full-cut card", async () => {

@@ -1,7 +1,9 @@
-import { expect, test } from "bun:test";
+import { expect, setDefaultTimeout, test } from "bun:test";
 import { resolve } from "@washy-washy/core/browser";
 import { renderCard } from "../dist/index.js";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #159: every other test imports src/, so a build tool that emitted broken
 // JavaScript with correct types would still pass and be published. Run by

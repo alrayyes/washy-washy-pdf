@@ -1,10 +1,12 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import type { Machine } from "@washy-washy/core/browser";
 import { resolve } from "@washy-washy/core/browser";
 import { renderPhone, renderPrint } from "../src/render";
 import { sanitizeInstructions, sanitizeMachine, sanitizeText } from "../src/sanitize";
-import { MACHINE, pile } from "./fixtures";
+import { MACHINE, pile, RENDER_TIMEOUT } from "./fixtures";
 import { pageText } from "./pdf-text";
+
+setDefaultTimeout(RENDER_TIMEOUT);
 
 // #16: only the standard Helvetica set is used, and a character outside it
 // used to just vanish from the rendered PDF — no warning, no trace. Curly
