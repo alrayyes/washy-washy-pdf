@@ -81,6 +81,10 @@ as a fresh `@washy-washy/core`, name the version and say so for that one command
 `overrides`, run `bun install --minimum-release-age=0`. Either way young
 transitive versions get in too, so read the lockfile diff.
 
+The `minimatch` override is a major TypeDoc doesn't ask for, so `patches/` carries
+the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
+`test/typedoc-glob.test.ts` green, or carry the patch forward.
+
 Dependabot's updater runs Bun inside this repository, so expect a security fix
 younger than seven days to fail there until it ages. Add it by hand as above.
 
