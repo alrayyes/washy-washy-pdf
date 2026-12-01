@@ -7,15 +7,13 @@
 name: dependabot auto-merge
 
 # pull_request, not pull_request_target: Dependabot's pull requests come from
-# a branch on this repo, never a fork, so there's no untrusted checkout to
-# guard against, and pull_request_target would trade away the elevated
-# GITHUB_TOKEN permissions GitHub grants a bot-actor'd pull_request event for
-# nothing. This job never checks out or executes the pull request's code
-# either way — it runs `gh` commands only.
+# a branch on this repo, never a fork, and a Dependabot run on this trigger
+# reads Dependabot secrets, which is where RELEASE_TOKEN is. This job never
+# checks out or executes the pull request's code; it runs `gh` commands only.
 on: pull_request
 
-permissions:
-  contents: read
+# RELEASE_TOKEN does the merge, so the job token needs nothing.
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -26,9 +24,6 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       # RELEASE_TOKEN because a merge made with GITHUB_TOKEN starts no workflow
       # run, so main would go unchecked and a fix: bump unreleased (#158). A
