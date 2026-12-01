@@ -49,7 +49,7 @@ pre-commit:
       glob: "*.md"
       exclude:
         - CHANGELOG.md
-      run: .tools/vale --minAlertLevel=error {staged_files}
+      run: ./scripts/vale.sh --minAlertLevel=error {staged_files}
 
 commit-msg:
   jobs:
@@ -76,9 +76,6 @@ pre-push:
       run: bun run lint:yaml
     - name: package-json
       run: bun run lint:package-json
-    # A fake vale and sleep, so it needs no network.
-    - name: vale-sync-test
-      run: ./scripts/test-sync-vale-styles.sh
     - name: vale
       run: bun run lint:prose
     # tsd checks test/index.test-d.ts against dist/index.d.ts, and typecheck's

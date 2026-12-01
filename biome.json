@@ -7,8 +7,6 @@
       "!dist",
       "!docs-site",
       "!**/test-results",
-      "!styles/Google",
-      "!styles/proselint",
       "!reports",
       "!.stryker-tmp",
       "!**/*.md"
