@@ -37,13 +37,13 @@ Outside `src/`:
   stream for assertions.
 - `scripts/` are dev-only entry points, not part of what ships:
   `example-chart.ts` is the chart every example and screenshot renders from,
-  `examples.ts` and `screenshots.ts` regenerate `docs/`, and
-  `install-vale.ts`/`vale-release.ts` fetch and pin the Vale binary.
+  `examples.ts` and `screenshots.ts` regenerate `docs/`, and `vale.sh` runs
+  Vale from its pinned image.
 - `docs/` holds the six generated example PDFs and their PNG screenshots the
   README links — output, not prose documentation. Regenerate with
   `bun run examples` then `bun run screenshots`; don't hand-edit them.
-- `styles/` is Vale's synced style packages plus `config/vocabularies/House`,
-  this repo's own accepted-terms list.
+- `styles/` holds `config/vocabularies/House`, this repo's own accepted-terms
+  list for Vale.
 
 There's no separate state-management layer to learn: every `render*` call is
 a pure function of its arguments in, PDF bytes out, and `ApplianceContext`
@@ -54,17 +54,15 @@ than the module.
 
 ```sh
 bun install --frozen-lockfile
-bun run prose:sync      # fetches Vale and its style packages into .tools/
 ```
 
 `bun install` puts the git hooks in place: lefthook is pinned like every other
 tool here and the `prepare` script runs `lefthook install`, so there's no step
-to forget and no clone that quietly has no hooks. `prose:sync` is separate
-because Vale is a Go binary rather than a package — it checks the release
-against its own checksums, and it wants network access and `tar`, once.
+to forget and no clone that quietly has no hooks.
 
 [gitleaks](https://github.com/gitleaks/gitleaks) has to be on your `PATH`. It
-is a Go binary the hooks call directly, and nothing here installs it.
+is a Go binary the hooks call directly, and nothing here installs it. Docker
+has to be running too: the hooks run Vale in a container.
 
 `@washy-washy/core` is one of the three runtime dependencies, next to
 `@react-pdf/renderer` and `react`, and pinned like them. To develop against a
@@ -130,11 +128,10 @@ tier finds it, which is the point:
   house voice, wordiness, clichés. This is advice, and Vale exits non-zero
   only on error-severity alerts, so its warnings are reported without
   blocking. It is fast, so the commit hook runs it too, but only at error
-  level. It arrives through `scripts/install-vale.ts` rather than the
-  `@vvago/vale` npm package: that package downloads its binary from a
-  postinstall that shells out to `node`, a Bun runner has no Node, so it
-  installs an empty `bin/` and says nothing until the linter is called, and
-  the shell answers 127.
+  level. `scripts/vale.sh` runs it from a
+  [container image](https://github.com/alrayyes/vale) that carries both style
+  packages, so nothing downloads Vale or its styles. `.github/vale/Dockerfile`
+  is the one place the image is pinned, and Dependabot bumps it there.
 
 `.vale.ini` and `.ltex.json` each say why a rule was turned off. The short
 version: spelling belongs to LTeX alone, because two tools underlining the
