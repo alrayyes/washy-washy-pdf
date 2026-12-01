@@ -33,7 +33,9 @@ jobs:
       # RELEASE_TOKEN because a merge made with GITHUB_TOKEN starts no workflow
       # run, so main would go unchecked and a fix: bump unreleased (#158). A
       # Dependabot run reads only Dependabot secrets, so it has to be set there.
-      # Without it the merge still happens, with GITHUB_TOKEN.
+      # If it is empty, expired or under-scoped, this step fails and nothing
+      # merges. There is no GITHUB_TOKEN fallback, because that merge would
+      # start no run.
       #
       # Squashed with a subject commitlint accepts. Dependabot writes "Bump x
       # from a to b" and config-conventional refuses the capital B, so the
@@ -49,4 +51,4 @@ jobs:
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           PR_TITLE: ${{ github.event.pull_request.title }}
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
