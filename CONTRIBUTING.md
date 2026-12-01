@@ -60,9 +60,9 @@ bun install --frozen-lockfile
 tool here and the `prepare` script runs `lefthook install`, so there's no step
 to forget and no clone that quietly has no hooks.
 
-[gitleaks](https://github.com/gitleaks/gitleaks) has to be on your `PATH`. It
-is a Go binary the hooks call directly, and nothing here installs it. Docker
-has to be running too: the hooks run Vale in a container.
+[gitleaks](https://github.com/gitleaks/gitleaks) runs from the image
+`.github/gitleaks/Dockerfile` pins, and the hooks run Vale in a container too,
+so Docker has to be running.
 
 `@washy-washy/core` is one of the three runtime dependencies, next to
 `@react-pdf/renderer` and `react`, and pinned like them. To develop against a
