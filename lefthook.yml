@@ -76,6 +76,9 @@ pre-push:
       run: bun run lint:yaml
     - name: package-json
       run: bun run lint:package-json
+    # A fake vale and sleep, so it needs no network.
+    - name: vale-sync-test
+      run: ./scripts/test-sync-vale-styles.sh
     - name: vale
       run: bun run lint:prose
     # tsd checks test/index.test-d.ts against dist/index.d.ts, and typecheck's

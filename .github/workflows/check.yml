@@ -333,5 +333,6 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+      - run: ./scripts/test-sync-vale-styles.sh
       - run: bun run prose:sync
       - run: bun run lint:prose:advice
