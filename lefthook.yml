@@ -14,16 +14,16 @@ pre-commit:
       glob: "package.json"
       run: bunx --bun sort-package-json {staged_files}
       stage_fixed: true
-    # Prettier decides the layout and markdownlint then judges what Prettier
+    # Biome decides the layout and markdownlint then judges what Biome
     # produces, so these two are piped rather than parallel. The other order has
-    # markdownlint fixing something Prettier is about to overwrite.
+    # markdownlint fixing something Biome is about to overwrite.
     - name: markdown
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: biome-format
             glob: "*.md"
-            run: bunx --bun prettier --write {staged_files}
+            run: bunx --bun biome format --write {staged_files}
             stage_fixed: true
           - name: markdownlint
             glob: "*.md"
@@ -31,12 +31,12 @@ pre-commit:
             # lint:md, and markdownlint-cli2 adds those to the command line, so
             # without it every commit lints the whole tree.
             run: bunx --bun markdownlint-cli2 --no-globs {staged_files}
-    # Biome does not read YAML, so the workflows and this file are Prettier's
+    # Biome does not read YAML, so the workflows and this file are Biome's
     # too. Nothing judges the result afterwards the way markdownlint judges the
     # Markdown, so it is one job rather than a pipe.
     - name: yaml
       glob: "*.{yml,yaml}"
-      run: bunx --bun prettier --write {staged_files}
+      run: bunx --bun biome format --write {staged_files}
       stage_fixed: true
     # Error level only. Vale's warnings are style advice, and advice that blocks
     # a commit is how you teach someone to reach for --no-verify; `bun run

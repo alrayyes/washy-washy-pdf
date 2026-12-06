@@ -47,7 +47,7 @@ updates:
         patterns:
           - "@biomejs/*"
           - "@commitlint/*"
-          - prettier
+          - biome
           - markdownlint-cli2
           - lefthook
       # Grouping (even a group of one) keeps a major bump on Dependabot's
