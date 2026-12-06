@@ -11,13 +11,6 @@
       "!.stryker-tmp",
       "!node_modules",
       "!CHANGELOG.md",
-      "!*.js",
-      "!*.jsx",
-      "!*.ts",
-      "!*.tsx",
-      "!*.json",
-      "!*.jsonc",
-      "!*.css",
       "!.claude"
     ]
   },
