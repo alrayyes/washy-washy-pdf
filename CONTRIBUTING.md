@@ -91,7 +91,7 @@ younger than seven days to fail there until it ages. Add it by hand as above.
 ```sh
 bun run check              # every linter, the build, tsc --noEmit, then the tests
 bun run build              # tsdown, producing dist/index.{js,d.ts}
-bun run format             # let Prettier lay the Markdown and YAML out
+bun run format             # let Biome lay the Markdown and YAML out
 bun run lint:prose:advice  # Vale's style advice, warnings and all
 bun test                   # just the tests, against src/
 bun run test:dist          # render a PDF through the built dist/, after a build
@@ -100,11 +100,11 @@ bun run docs               # TypeDoc, into docs-site/
 
 Two formatters, split by file type and never overlapping. Biome owns
 everything it supports except Markdown, which `biome.json` excludes. That and
-YAML go to Prettier and `.prettierignore` names the file types Prettier must
-keep its hands off. Prettier runs before markdownlint, never after — Prettier
+YAML go to Biome and `.biomeignore` names the file types Biome must
+keep its hands off. Biome runs before markdownlint, never after — Biome
 decides the layout and markdownlint judges what came out, so the rules the two
 would argue over (list markers, list indentation, emphasis characters) are
-switched off on markdownlint's side. Nothing judges the YAML after Prettier
+switched off on markdownlint's side. Nothing judges the YAML after Biome
 has laid it out, so `lint:yaml` is the check on its own.
 
 ## The prose is linted too
@@ -152,7 +152,7 @@ overflows.
 ## The git hooks
 
 `lefthook.yml` runs the same commands CI does, so the two cannot drift. On
-commit, gitleaks scans the staged changes for secrets, Biome, Prettier and
+commit, gitleaks scans the staged changes for secrets, Biome, Biome and
 markdownlint fix what they can over the staged files and restage it, Vale checks the prose for errors, and commitlint reads
 the message. On push, every linter runs again in check mode over the whole
 tree and gitleaks scans the whole history, followed by the typecheck and the tests — nothing at that point writes,
@@ -273,7 +273,7 @@ If a publishing job fails, use "Re-run failed jobs". If the workflow itself need
 fix, run `release` by hand with the existing tag, such as `v2.6.5`.
 
 `CHANGELOG.md` keeps its `# Changelog` title, which release-please needs to put
-each new entry in the right place. Prettier, markdownlint and Vale all leave the
+each new entry in the right place. Biome, markdownlint and Vale all leave the
 file alone.
 
 A release doesn't re-shoot the screenshots. When the PDFs in `docs/` change, run

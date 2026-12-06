@@ -9,7 +9,16 @@
       "!**/test-results",
       "!reports",
       "!.stryker-tmp",
-      "!**/*.md"
+      "!node_modules",
+      "!CHANGELOG.md",
+      "!*.js",
+      "!*.jsx",
+      "!*.ts",
+      "!*.tsx",
+      "!*.json",
+      "!*.jsonc",
+      "!*.css",
+      "!.claude"
     ]
   },
   "formatter": {
@@ -35,6 +44,22 @@
       "source": {
         "organizeImports": "on"
       }
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
     }
   }
 }

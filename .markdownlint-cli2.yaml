@@ -1,5 +1,5 @@
 config:
-  # markdownlint's own maintained list of rules Prettier already decides —
+  # markdownlint's own maintained list of rules Biome already decides —
   # heading/blank/blockquote/fence style, trailing spaces, list markers and
   # indent — rather than hand-picking the subset that happened to conflict.
   extends: "markdownlint/style/prettier"
@@ -14,7 +14,7 @@ config:
   # phone page next to a wide A4 one — <img> is the only way to show them
   # side by side at sensible sizes. <a> and <p> come with it, for the gallery
   # of all six sheets, each picture linking to the PDF it was shot from. A
-  # Markdown table would do the layout, but Prettier pads its cells and LTeX
+  # Markdown table would do the layout, but Biome pads its cells and LTeX
   # reads that padding as a repeated space — a table there fails the prose
   # gate, and these three tags do not.
   MD033:
