@@ -56,8 +56,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@hughescr/stryker-bun-runner": "1.8.2",
     "@stryker-mutator/core": "10.1.1",
     "@types/bun": "1.4.5",
