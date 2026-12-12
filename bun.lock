@@ -17,7 +17,7 @@
         "@stryker-mutator/core": "10.1.1",
         "@types/bun": "1.4.5",
         "@types/react": "19.3.3",
-        "katex": "0.19.0",
+        "katex": "0.19.1",
         "lefthook": "2.3.1",
         "markdownlint-cli2": "0.24.2",
         "minimatch": "11.0.10",
@@ -39,7 +39,7 @@
   },
   "overrides": {
     "@react-pdf/font": "4.0.11",
-    "katex": "0.19.0",
+    "katex": "0.19.1",
     "minimatch": "11.0.10",
     "qs": "6.17.1",
   },
@@ -694,7 +694,7 @@
 
     "jsonpointer": ["jsonpointer@5.0.1", "", {}, "sha512-p/nXbhSEcu3pZRdkW1OfJhpsVtW1gd4Wa1fnQc9YLiTfAjn0312eMKimbdIQzuZl9aa9xUGaRlP9T/CJE/ditQ=="],
 
-    "katex": ["katex@0.19.0", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "katex": "cli.js" } }, "sha512-v6Tznz3zJ7u3niRCoDTsumM2+HA2XXcCu+WAacCeHD2z3p9A9Ks987o5FzfTGBN0e8A0vjEgIDvLbICrXpdw/Q=="],
+    "katex": ["katex@0.19.1", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "katex": "cli.js" } }, "sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA=="],
 
     "kind-of": ["kind-of@6.0.3", "", {}, "sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw=="],
 
