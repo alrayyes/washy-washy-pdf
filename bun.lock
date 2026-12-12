@@ -6,7 +6,7 @@
       "name": "@washy-washy/pdf",
       "dependencies": {
         "@react-pdf/renderer": "4.7.0",
-        "@washy-washy/core": "2.0.1",
+        "@washy-washy/core": "2.0.2",
         "react": "19.3.1",
       },
       "devDependencies": {
@@ -372,7 +372,7 @@
 
     "@types/unist": ["@types/unist@2.0.11", "", {}, "sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA=="],
 
-    "@washy-washy/core": ["@washy-washy/core@2.0.1", "", {}, "sha512-P/zHU8tjoN+Y1q5bMy4HlQExe8xdUkzAFONEY+1MIyqoC8CvbNBTSlX3nG61UljU0i4UzRyZE1687NUAgdCclA=="],
+    "@washy-washy/core": ["@washy-washy/core@2.0.2", "", {}, "sha512-qRLEVjGMMFhmqXsPu4OVYhPplwYvj5Tgb0b2ooC1rdmw+vGRKs/MrfNWHn1cCBJhywzAG9bQ8MAwK3xaXBAxgg=="],
 
     "@yuku-toolchain/darwin-arm64": ["@yuku-toolchain/darwin-arm64@0.30.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-JTS4zLO21uiVRmGIsCyZsD/w63CvCtnVTCvgdThnN/ZZzO0JjLGbpUMkx7yyJY0W2tJi9n/wl0ZPkP26qcoyZg=="],
 
