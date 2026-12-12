@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.8](https://github.com/alrayyes/washy-washy-pdf/compare/v2.6.7...v2.6.8) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @washy-washy/core from 2.0.1 to 2.0.2 ([f163827](https://github.com/alrayyes/washy-washy-pdf/commit/f163827ea886ee6833edd54773382cf3bf12b72b))
+
 ## [2.6.7](https://github.com/alrayyes/washy-washy-pdf/compare/v2.6.6...v2.6.7) (2026-11-29)
 
 
