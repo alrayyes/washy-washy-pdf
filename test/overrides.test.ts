@@ -82,6 +82,51 @@ describe("unneededOverrides", () => {
     expect(unneededOverrides(root, ["katex"])).toEqual([]);
   });
 
+  test("keeps an override while a package asks for something that isn't a semver range", () => {
+    // Bun.semver.satisfies says yes to all of these, so they have to be told apart first.
+    for (const range of [
+      "npm:minimatch@^10",
+      "github:a/b",
+      "file:../x",
+      "workspace:*",
+      "latest",
+      "next",
+      "garbage",
+      "",
+    ]) {
+      const root = project(
+        { minimatch: "$minimatch" },
+        { minimatch: "11.0.10" },
+        { tool: { minimatch: range } },
+      );
+
+      expect(unneededOverrides(root)).toEqual([]);
+    }
+  });
+
+  test("reads a range with operators and alternatives as semver", () => {
+    for (const range of ["~11.0.9", "^11.0.1", "11.x", "*", ">=11 <12", "^10 || ^11"]) {
+      const root = project(
+        { minimatch: "$minimatch" },
+        { minimatch: "11.0.10" },
+        { tool: { minimatch: range } },
+      );
+
+      expect(unneededOverrides(root)).toEqual([{ name: "minimatch", version: "11.0.10" }]);
+    }
+  });
+
+  test("says nothing before dependencies are installed", () => {
+    const root = mkdtempSync(join(tmpdir(), "overrides-"));
+    roots.push(root);
+    writeFileSync(
+      join(root, "package.json"),
+      JSON.stringify({ overrides: { qs: "$qs" }, devDependencies: { qs: "6.17.1" } }),
+    );
+
+    expect(unneededOverrides(root)).toEqual([]);
+  });
+
   test("ignores an override that pins a literal version", () => {
     const root = project({ "@react-pdf/font": "4.0.11" }, {}, {});
 

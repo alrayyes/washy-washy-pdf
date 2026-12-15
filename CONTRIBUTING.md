@@ -90,6 +90,8 @@ to stand in as a reminder. When it fails, delete the override and its
 `devDependency`, then run `bun audit`. `katex` is the exception and the test skips
 it: `micromark-extension-math`, which markdownlint reaches, asks for `^0.16.0`, and
 its maintainers [won't prioritise a change](https://github.com/micromark/micromark-extension-math/issues/16).
+The `@react-pdf/font` override is a literal pin, kept on purpose (see the README), and
+the test ignores it.
 
 The `minimatch` override is a major TypeDoc doesn't ask for, so `patches/` carries
 the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
