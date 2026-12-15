@@ -79,9 +79,25 @@ as a fresh `@washy-washy/core`, name the version and say so for that one command
 `overrides`, run `bun install --minimum-release-age=0`. Either way young
 transitive versions get in too, so read the lockfile diff.
 
+`package.json` forces `minimatch`, `qs` and `katex` past what TypeDoc, Stryker
+and markdownlint declare, so `bun audit` stays clean. Each is a pinned
+`devDependency` that `overrides` points at with `$name`.
+
+`test/overrides.test.ts` fails once one of them stops earning its place: when every
+installed package asks for a range that already accepts the pinned version. That
+comes with the Dependabot bump that makes the override removable, so no ticket has
+to stand in as a reminder. When it fails, delete the override and its
+`devDependency`, then run `bun audit`. `katex` is the exception and the test skips
+it: `micromark-extension-math`, which markdownlint reaches, asks for `^0.16.0`, and
+its maintainers [won't prioritise a change](https://github.com/micromark/micromark-extension-math/issues/16).
+The `@react-pdf/font` override is a literal pin, kept on purpose (see the README), and
+the test ignores it.
+
 The `minimatch` override is a major TypeDoc doesn't ask for, so `patches/` carries
 the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
-`test/typedoc-glob.test.ts` green, or carry the patch forward.
+`test/typedoc-glob.test.ts` green, or carry the patch forward. Once TypeDoc
+ships the fix itself ([TypeDoc pull request 3151](https://github.com/TypeStrong/typedoc/pull/3151)),
+drop the patch, that test and the override together.
 
 Dependabot's updater runs Bun inside this repository, so expect a security fix
 younger than seven days to fail there until it ages. Add it by hand as above.
