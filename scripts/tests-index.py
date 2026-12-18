@@ -27,7 +27,7 @@ def render(folder):
     sections = []
     for file in files:
         rows = []
-        # This job's own test output, and expat already refuses entity expansion.
+        # This job's own test output; ElementTree fetches no external entities and expat caps expansion.
         # nosemgrep: python.lang.security.use-defused-xml-parse.use-defused-xml-parse
         for case in ET.parse(file).getroot().iter("testcase"):
             result = status(case)
