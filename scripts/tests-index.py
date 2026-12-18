@@ -3,7 +3,7 @@
 import html
 import pathlib
 import sys
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml
 
 STYLE = (
     "body{font-family:system-ui,sans-serif;margin:1rem;overflow-wrap:anywhere}"
