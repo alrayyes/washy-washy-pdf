@@ -91,6 +91,7 @@ jobs:
         run: |
           mkdir -p reports/tests reports/coverage
           cp unit.xml reports/tests/unit.xml
+          python3 scripts/tests-index.py reports/tests
           cp coverage/lcov.info reports/coverage/lcov.info
           lcov_cobertura coverage/lcov.info --output reports/coverage/coverage.xml
           grep -q '<coverage ' reports/coverage/coverage.xml
