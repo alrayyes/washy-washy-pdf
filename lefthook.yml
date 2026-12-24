@@ -64,6 +64,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: knip
+      run: bun run knip
+
     - name: hook-tool-test
       run: ./scripts/test-hook-tool.sh
 

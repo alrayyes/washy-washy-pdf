@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["scripts/{build-reports,examples,mutation-scope,screenshots}.ts!"],
+  "project": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}!", "!test/**!", "!test-d/**!"],
+  // The package.json overrides point at these, so they're direct dependencies.
+  // Stryker's testRunner "bun" reads as its own runner; @hughescr's is installed.
+  "ignoreDependencies": ["katex", "minimatch", "qs", "@stryker-mutator/bun-runner"]
+}

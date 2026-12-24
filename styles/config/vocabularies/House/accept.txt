@@ -21,3 +21,4 @@ bunx
 markdownlint-cli2
 npm
 proselint
+Knip

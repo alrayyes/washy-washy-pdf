@@ -261,7 +261,7 @@ export function IronDial({
  * A row of every value the machine offers with the one you want filled in —
  * the same shape as reading the setting off the display.
  */
-export function ChipRow({
+function ChipRow({
   label,
   values,
   selected,

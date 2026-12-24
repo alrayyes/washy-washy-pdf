@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suppressions": {
+    "src/appliances.ts": {
+      "exports": {
+        "requireMachine": {}
+      }
+    },
+    "src/components.tsx": {
+      "exports": {
+        "Prose": {},
+        "crossedOutRing": {},
+        "dialPointer": {},
+        "dialStep": {}
+      }
+    },
+    "src/render.ts": {
+      "exports": {
+        "fitToOnePage": {},
+        "fittingDensity": {},
+        "guessCardHeight": {},
+        "guessHeight": {}
+      }
+    }
+  }
+}
