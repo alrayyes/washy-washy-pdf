@@ -67,7 +67,7 @@
     "knip": "6.56.2",
     "lefthook": "2.3.3",
     "markdownlint-cli2": "0.25.0",
-    "minimatch": "11.0.12",
+    "minimatch": "11.0.19",
     "pdf-lib": "1.17.1",
     "qs": "6.17.2",
     "sort-package-json": "4.2.0",
