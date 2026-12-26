@@ -59,7 +59,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
     "@hughescr/stryker-bun-runner": "1.8.3",
-    "@stryker-mutator/api": "10.1.1",
+    "@stryker-mutator/api": "10.2.0",
     "@stryker-mutator/core": "10.2.0",
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
