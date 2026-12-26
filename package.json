@@ -72,7 +72,7 @@
     "qs": "6.17.2",
     "sort-package-json": "4.2.0",
     "tsd": "0.33.0",
-    "tsdown": "0.23.10",
+    "tsdown": "0.23.11",
     "typedoc": "0.28.20",
     "typescript": "6.0.3"
   },
