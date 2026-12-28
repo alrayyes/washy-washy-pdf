@@ -244,6 +244,10 @@ The `pr-title` job holds you to it, running the same commitlint and the same
 config the `commits` job uses. It has a workflow of its own because it
 re-runs on `edited`, so retitling rechecks the pull request.
 
+Dependabot's group titles often pass commitlint's 100 character header limit, so
+`pr-title` reads `.commitlintrc.dependabot.json`, without that limit, for its
+pull requests only. Everything else in the config still applies to them.
+
 One change per pull request. If the title needs an "and", it is two.
 
 ### Labels

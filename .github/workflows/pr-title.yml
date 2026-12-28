@@ -16,13 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Dependabot is exempt for the same reason the commits job in check.yml is:
-  # its title is always "Bump x from a to b", and config-conventional's
-  # subject-case rule refuses the capital B. What lands on main is
-  # normalised by the auto-merge workflow's squash subject instead, so main
-  # stays conventional without this job failing on every dependency bump.
   pr-title:
-    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -38,8 +32,11 @@ jobs:
       - name: Lint the pull request title
         env:
           TITLE: ${{ github.event.pull_request.title }}
+          # Dependabot writes its own group titles, and nothing in
+          # dependabot.yml shortens them, so only its length limit is off.
+          CONFIG: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && '.commitlintrc.dependabot.json' || 'commitlint.config.js' }}
         run: |
-          printf '%s\n' "$TITLE" | bunx --bun commitlint --verbose || {
+          printf '%s\n' "$TITLE" | bunx --bun commitlint --config "$CONFIG" --verbose || {
             echo "::error::The pull request title is not a Conventional Commit."
             echo "::error::A squash merge makes it the subject on main, and"
             echo "::error::release-please reads it to decide the next version."
